@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Instagram Post Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Instagram Post Result</h1>
+
+    <h3>Topic: {{ topic }}</h3>
+    <p><strong>Caption:</strong></p>
+    <textarea style="width:100%;" rows="6">{{ caption }}</textarea>
+
+    <h3>Response:</h3>
+    <pre>{{ result }}</pre>
+
+    <a href="/" style="display:inline-block; margin-top:20px;">Back</a>
+  </div>
+</body>
+</html>

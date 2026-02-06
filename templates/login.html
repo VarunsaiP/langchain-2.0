@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Admin Login - InstaLearn</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* ===== PAGE BACKGROUND ===== */
+    body {
+      margin:0;
+      min-height:100vh;
+      background:#e5e7eb; /* cement color */
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    /* ===== HEADER ===== */
+    .page-header {
+      width:100%;
+      background:#2563eb;
+      color:white;
+      text-align:center;
+      padding:18px 0;
+      font-size:22px;
+      font-weight:800;
+    }
+
+    /* ===== LOGIN CARD ===== */
+    .login-wrapper {
+      background:#ffffff;
+      width:380px;
+      padding:28px 26px;
+      border-radius:16px;
+      box-shadow:0 18px 35px rgba(0,0,0,.15);
+      margin:40px 0;
+    }
+
+    .brand {
+      text-align:center;
+      margin-bottom:22px;
+    }
+
+    .brand h1 {
+      margin:0;
+      font-size:22px;
+      color:#2563eb;
+      font-weight:800;
+    }
+
+    .brand p {
+      margin:6px 0 0;
+      font-size:13px;
+      color:#64748b;
+    }
+
+    label {
+      display:block;
+      margin-top:14px;
+      font-weight:600;
+      font-size:14px;
+      color:#334155;
+    }
+
+    .input-group {
+      position:relative;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width:100%;
+      padding:11px 44px 11px 12px;
+      margin-top:6px;
+      border-radius:10px;
+      border:1px solid #cbd5e1;
+      font-size:15px;
+      outline:none;
+      box-sizing:border-box;
+      background:#f8fafc;
+    }
+
+    input:focus {
+      border-color:#2563eb;
+      box-shadow:0 0 0 3px rgba(37,99,235,.2);
+      background:#fff;
+    }
+
+    .toggle-password {
+      position:absolute;
+      right:12px;
+      top:50%;
+      transform:translateY(-50%);
+      cursor:pointer;
+      font-size:14px;
+      color:#2563eb;
+      font-weight:600;
+      white-space:nowrap;
+    }
+
+    .options {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:14px;
+      font-size:13px;
+      color:#334155;
+    }
+
+    .options label {
+      display:flex;
+      align-items:center;
+      gap:6px;
+      font-weight:500;
+      margin:0;
+    }
+
+    .options a {
+      color:#2563eb;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    .options a:hover {
+      text-decoration:underline;
+    }
+
+    button {
+      width:100%;
+      margin-top:22px;
+      padding:12px;
+      border:none;
+      border-radius:12px;
+      background:#2563eb;
+      color:white;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    button:hover {
+      background:#1e40af;
+    }
+
+    .error {
+      background:#fee2e2;
+      color:#991b1b;
+      padding:10px;
+      border-radius:10px;
+      margin-top:14px;
+      text-align:center;
+      font-weight:600;
+      font-size:14px;
+    }
+
+    /* ===== FOOTER ===== */
+    .page-footer {
+      margin-top:auto;
+      width:100%;
+      background:#0f172a;
+      color:#cbd5f5;
+      text-align:center;
+      padding:12px 0;
+      font-size:13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    📘 InstaLearn
+  </div>
+
+  <!-- LOGIN CARD -->
+  <div class="login-wrapper">
+
+    <div class="brand">
+      <h1>Admin Login</h1>
+      <p>Admin Access Panel</p>
+    </div>
+
+    <form method="POST">
+
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Enter username" required>
+
+      <label>Password</label>
+      <div class="input-group">
+        <input type="password" name="password" id="password" placeholder="Enter password" required>
+        <span class="toggle-password" onclick="togglePassword()">Show</span>
+      </div>
+
+      <div class="options">
+        <label>
+          <input type="checkbox" name="remember">
+          Remember me
+        </label>
+        <a href="#" onclick="forgotPassword()">Forgot password?</a>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="page-footer">
+    © 2025 InstaLearn
+  </div>
+
+<script>
+  function togglePassword() {
+    const pass = document.getElementById("password");
+    const toggle = document.querySelector(".toggle-password");
+
+    if (pass.type === "password") {
+      pass.type = "text";
+      toggle.textContent = "Hide";
+    } else {
+      pass.type = "password";
+      toggle.textContent = "Show";
+    }
+  }
+
+  function forgotPassword() {
+    alert("Please contact the system administrator to reset your password.");
+  }
+</script>
+
+</body>
+</html>

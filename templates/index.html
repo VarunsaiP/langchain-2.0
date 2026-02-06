@@ -1,0 +1,430 @@
+<!doctype html>
+<html>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+  <meta charset="utf-8" />
+  <title>InstaLearn - Generate & Post</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <style>
+    body {
+      background:#f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      margin:0;
+    }
+
+    /* ================= HEADER ================= */
+    .top-header {
+      background:linear-gradient(90deg,#2563eb,#1e40af);
+      color:white;
+      padding:14px 22px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .top-header h2 {
+      margin:0;
+      font-size:20px;
+      font-weight:700;
+    }
+
+    .top-header nav a {
+      color:white;
+      text-decoration:none;
+      margin-left:18px;
+      font-weight:500;
+    }
+
+    .top-header nav a:hover {
+      text-decoration:underline;
+    }
+
+    /* ================= MAIN ================= */
+    .container {
+      max-width:900px;
+      margin:24px auto;
+      padding:18px;
+      background:#fff;
+      border-radius:12px;
+      box-shadow:0 6px 22px rgba(0,0,0,0.06);
+    }
+
+    label {
+      font-weight:600;
+      margin-top:12px;
+      display:block;
+    }
+
+    input, select, textarea {
+      width:100%;
+      padding:10px;
+      border:1px solid #ddd;
+      border-radius:8px;
+      margin-top:6px;
+      font-size:15px;
+    }
+
+    textarea { resize:none; }
+
+    /* ================= ACTION CARDS ================= */
+    .action-cards {
+      display:flex;
+      gap:14px;
+      margin-top:18px;
+      flex-wrap:wrap;
+    }
+
+    .action-card {
+      flex:1;
+      min-width:180px;
+      background:white;
+      border-radius:14px;
+      padding:18px;
+      text-align:center;
+      font-weight:700;
+      cursor:pointer;
+      border:2px solid #e5e7eb;
+      transition:all .25s ease;
+      box-shadow:0 4px 12px rgba(0,0,0,.08);
+    }
+
+    .action-card:hover {
+      transform:translateY(-4px);
+      box-shadow:0 12px 24px rgba(0,0,0,.18);
+    }
+
+    .action-card.primary {
+      background:#2563eb;
+      color:white;
+      border:none;
+    }
+
+    .action-card.primary:hover {
+      background:#1e40af;
+    }
+
+    /* ================= BOX ================= */
+    .box {
+      background:#f9fafb;
+      padding:14px;
+      border-radius:10px;
+      border:1px solid #e5e7eb;
+      margin-top:18px;
+    }
+
+    /* ================= SLIDES ================= */
+    #slidesGallery {
+      display:flex;
+      gap:14px;
+      overflow-x:auto;
+      white-space:nowrap;
+      padding-bottom:8px;
+    }
+
+    .slides img {
+      max-width:240px;
+      border-radius:10px;
+      box-shadow:0 4px 12px rgba(0,0,0,.12);
+      transition:all .25s ease;
+      cursor:zoom-in;
+    }
+
+    .slides img:hover {
+      transform:scale(1.06);
+      box-shadow:0 16px 22px rgba(0,0,0,.25);
+    }
+
+    .spinner {
+      width:18px;
+      height:18px;
+      border:3px solid #ccc;
+      border-top:3px solid #2563eb;
+      border-radius:50%;
+      animation:spin 1s linear infinite;
+      display:inline-block;
+    }
+
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    .success {
+      background:#dcfce7;
+      color:#166534;
+      padding:12px;
+      border-radius:8px;
+      font-weight:600;
+      margin-top:16px;
+    }
+
+    .error {
+      background:#fee2e2;
+      color:#991b1b;
+      padding:12px;
+      border-radius:8px;
+      font-weight:600;
+      margin-top:16px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      margin-top:40px;
+      background:#0f172a;
+      color:#cbd5f5;
+      padding:16px;
+      text-align:center;
+      font-size:14px;
+    }
+
+    footer a {
+      color:#93c5fd;
+      text-decoration:none;
+      margin:0 6px;
+    }
+
+    footer a:hover {
+      text-decoration:underline;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="top-header">
+  <h2>📘 InstaLearn</h2>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/logout">Logout</a>
+  </nav>
+</header>
+
+<!-- ===== MAIN ===== -->
+<div class="container">
+  <h1>InstaLearn Generator</h1>
+
+  <label>Category</label>
+  <select id="category">
+    <option value="dsa">DSA</option>
+    <option value="aptitude">Aptitude</option>
+    <option value="se">Software Engineering</option>
+  </select>
+
+  <label>Topic</label>
+  <input id="topic" placeholder="e.g. Hashing">
+
+  <div class="action-cards">
+    <div id="previewBtn" class="action-card">👀 Preview</div>
+    <div id="slidesBtn" class="action-card">🖼 Generate Slides</div>
+    <div id="postBtn" class="action-card primary">🚀 Post to Instagram</div>
+  </div>
+
+  <span id="loading" style="display:none;margin-top:12px">
+    <span class="spinner"></span>
+  </span>
+
+  <div id="previewBox" class="box" style="display:none;">
+    <h3>Preview</h3>
+    <textarea id="previewCaption" rows="5"></textarea>
+    <p><b>Tip:</b> <span id="previewTip"></span></p>
+  </div>
+
+  <div id="slidesBox" class="box slides" style="display:none;">
+    <h3>Generated Slides</h3>
+    <div id="slidesGallery"></div>
+  </div>
+
+  <div id="resultArea"></div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  © 2025 InstaLearn |
+  <a href="#">Contact</a> |
+  <a href="#">Support</a> |
+  <a href="#">About</a>
+</footer>
+
+<!-- ===== MODAL (PLACED CORRECTLY) ===== -->
+<div id="modalOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:1000; align-items:center; justify-content:center;">
+  <div style="background:#fff; max-width:90%; max-height:90%; padding:20px; border-radius:12px; position:relative; overflow:auto;">
+    <span id="modalClose" style="position:absolute; top:10px; right:14px; font-size:22px; cursor:pointer;">✖</span>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+let lastGeneratedFolder = null;
+
+const loading = document.getElementById("loading");
+const resultArea = document.getElementById("resultArea");
+
+function setLoading(v){
+  loading.style.display = v ? "inline-block" : "none";
+}
+
+// refs
+const topicInput = document.getElementById("topic");
+const categorySelect = document.getElementById("category");
+const previewCaption = document.getElementById("previewCaption");
+const previewTip = document.getElementById("previewTip");
+const previewBox = document.getElementById("previewBox");
+const slidesBox = document.getElementById("slidesBox");
+const slidesGallery = document.getElementById("slidesGallery");
+
+// ================= PREVIEW =================
+document.getElementById("previewBtn").addEventListener("click", async () => {
+  const topic = topicInput.value.trim();
+  const category = categorySelect.value;
+
+  if(!topic){
+    alert("Enter a topic");
+    return;
+  }
+
+  if (category === "aptitude") {
+  alert("Preview is not available for Aptitude. Please use Generate Slides.");
+  return;
+}
+
+  setLoading(true);
+
+  const res = await fetch("/api/generate_image", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({
+      topic,
+      category: categorySelect.value,
+      format:"images"
+
+    })
+  });
+
+  const data = await res.json();
+  setLoading(false);
+
+  if(!data.ok){
+    resultArea.innerHTML = `<div class="error">${data.error}</div>`;
+    return;
+  }
+
+  previewCaption.value = data.caption || "";
+  previewTip.textContent = data.study_tip || "";
+  previewBox.style.display = "block";
+});
+
+// ================= SLIDES =================
+document.getElementById("slidesBtn").addEventListener("click", async () => {
+  const topic = topicInput.value.trim();
+  if(!topic){
+    alert("Enter a topic");
+    return;
+  }
+
+  setLoading(true);
+  slidesGallery.innerHTML = "";
+  resultArea.innerHTML = "";
+
+  const res = await fetch("/api/generate_slides", {
+  method:"POST",
+  headers:{ "Content-Type":"application/json" },
+  body: JSON.stringify({
+    topic,
+    category: categorySelect.value, // ✅ THIS LINE FIXES EVERYTHING
+    format: "images"
+  })
+});
+
+
+  const data = await res.json();
+  setLoading(false);
+
+  if(!data.ok){
+    resultArea.innerHTML = `<div class="error">${data.error}</div>`;
+    return;
+  }
+
+  lastGeneratedFolder = data.folder;
+
+  previewCaption.value = data.content.caption;
+  previewTip.textContent = data.content.study_tip;
+  previewBox.style.display = "block";
+
+  data.files.forEach(url => {
+    const img = document.createElement("img");
+    img.src = url + "?t=" + Date.now();
+    img.onclick = () => openModal(img.src);
+    slidesGallery.appendChild(img);
+  });
+
+  slidesBox.style.display = "block";
+});
+
+// ================= POST =================
+// ================= POST (WITH ALERT + STATUS) =================
+document.getElementById("postBtn").addEventListener("click", async () => {
+  if(!lastGeneratedFolder){
+    alert("Generate slides first");
+    return;
+  }
+
+  const postBtn = document.getElementById("postBtn");
+  postBtn.style.pointerEvents = "none";
+  postBtn.innerText = "⏳ Posting...";
+
+  setLoading(true);
+  resultArea.innerHTML = `<div class="success">Posting to Instagram... Please wait ⏳</div>`;
+
+  try {
+    const res = await fetch("/api/post_slides", {
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({
+        folder: lastGeneratedFolder,
+        topic: topicInput.value
+      })
+    });
+
+    const data = await res.json();
+    setLoading(false);
+
+    postBtn.style.pointerEvents = "auto";
+    postBtn.innerText = "🚀 Post to Instagram";
+
+    if(!data.ok){
+      alert("❌ Failed to post on Instagram");
+      resultArea.innerHTML = `<div class="error">${data.error}</div>`;
+      return;
+    }
+
+    // ✅ SUCCESS ALERT
+    alert("✅ Successfully posted on Instagram!");
+    resultArea.innerHTML = `<div class="success">Posted to Instagram successfully ✅</div>`;
+
+  } catch (err) {
+    setLoading(false);
+    postBtn.style.pointerEvents = "auto";
+    postBtn.innerText = " Post to Instagram";
+
+    alert("❌ Network error while posting to Instagram");
+    resultArea.innerHTML = `<div class="error">Network error. Try again.</div>`;
+  }
+});
+
+
+// ================= MODAL LOGIC =================
+const modalOverlay = document.getElementById("modalOverlay");
+const modalBody = document.getElementById("modalBody");
+const modalClose = document.getElementById("modalClose");
+
+modalClose.onclick = () => modalOverlay.style.display = "none";
+modalOverlay.onclick = e => { if(e.target === modalOverlay) modalOverlay.style.display = "none"; };
+
+function openModal(src){
+  modalBody.innerHTML = `<img src="${src}" style="max-width:100%; border-radius:10px">`;
+  modalOverlay.style.display = "flex";
+}
+</script>
+
+</body>
+</html>

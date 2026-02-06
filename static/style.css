@@ -1,0 +1,59 @@
+body { 
+  font-family: Arial; 
+  background:#f5f5f5; 
+  margin:0; 
+  padding:20px;
+}
+.container {
+  max-width:700px; 
+  margin:auto; 
+  background:white; 
+  padding:20px; 
+  border-radius:8px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+input, textarea {
+  width:100%; 
+  padding:10px; 
+  margin-top:10px; 
+  border:1px solid #ccc; 
+  border-radius:5px;
+}
+button {
+  padding:10px 15px; 
+  margin-right:10px; 
+  background:#2563eb; 
+  color:white; 
+  border:none;
+  border-radius:5px; 
+  cursor:pointer;
+}
+.box {
+  background:#eef2ff; 
+  padding:15px; 
+  border-radius:5px;
+}
+/* ===== MODAL POPUP ===== */
+#modalOverlay {
+  display:none;
+}
+
+#modalContent {
+  animation: pop .25s ease;
+}
+
+@keyframes pop {
+  from { transform:scale(.9); opacity:0; }
+  to { transform:scale(1); opacity:1; }
+}
+
+/* Better cursor for popup images */
+#slidesGallery img {
+  cursor: zoom-in;
+}
+
+
+select { padding:10px; border-radius:6px; border:1px solid #ccc; width:100%; margin-top:6px; }
+label { display:block; margin-top:10px; font-weight:600; }
+select { padding:10px; border-radius:6px; border:1px solid #ccc; width:100%; margin-top:6px; }
+label { display:block; margin-top:10px; font-weight:600; }
